@@ -1,0 +1,5 @@
+Test CV
+Name: Alex Rivera
+Email: alex.rivera@example.com
+Skills: Python, SQL, HR Analytics
+Experience: HR Analyst (3 years)

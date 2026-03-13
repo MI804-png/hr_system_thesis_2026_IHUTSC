@@ -1,0 +1,1177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HR System</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div id="countryGate" class="country-gate" role="dialog" aria-modal="true" aria-labelledby="countryGateTitle">
+    <div class="country-gate-card">
+      <p class="eyebrow">Payroll Compliance Setup</p>
+      <h2 id="countryGateTitle">Select your payroll country</h2>
+      <p class="lede">We use this to tailor payroll instructions and compliance guidance before you sign in.</p>
+      <form id="countryGateForm" class="form">
+        <input name="country" id="countryGateInput" placeholder="Country name" required />
+        <button type="submit">Continue</button>
+      </form>
+      <p class="hint">You can update this after signing in if regulations change.</p>
+    </div>
+  </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">HR</div>
+      <div class="brand-text">
+        <span>HR System</span>
+        <small>People Operations Suite</small>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#dashboard" data-auth="auth">Dashboard</a>
+      <a href="#employees" data-auth="auth">Employees</a>
+      <a href="#leave" data-auth="auth">Leave</a>
+      <a href="#recruitment" data-auth="auth">Recruitment</a>
+      <a href="#payroll" data-auth="auth">Payroll</a>
+      <a href="#attendance" data-auth="auth">Attendance</a>
+      <a href="#onboarding" data-auth="auth">Onboarding</a>
+      <a href="#offboarding" data-auth="auth">Offboarding</a>
+      <a href="#performance" data-auth="auth">Performance</a>
+      <a href="#training" data-auth="auth">Training</a>
+      <a href="#benefits" data-auth="auth">Benefits</a>
+      <a href="#expenses" data-auth="auth">Expenses</a>
+      <a href="#compliance" data-auth="auth">Compliance</a>
+      <a href="#intelligence" data-auth="auth">Intelligence</a>
+      <a href="#analytics" data-auth="auth">Analytics</a>
+      <a href="#managers" data-auth="auth" data-role="admin">Managers</a>
+      <a href="#support" data-auth="auth">Support</a>
+      <a href="#security" data-auth="auth">Security</a>
+      <a href="#compliance-infra" data-auth="auth" data-role="admin">Compliance Infra</a>
+      <a href="#localization" data-auth="auth" data-role="admin">Localization</a>
+      <a href="#data-governance" data-auth="auth" data-role="admin">Data Governance</a>
+      <a href="#scalability" data-auth="auth" data-role="admin">Scalability</a>
+      <a href="#security-hardening" data-auth="auth" data-role="admin">Security Hardening</a>
+      <a href="#org-modeling" data-auth="auth" data-role="admin">Org Modeling</a>
+      <a href="#compensation" data-auth="auth" data-role="admin">Compensation</a>
+      <a href="#workforce-planning" data-auth="auth" data-role="admin">Workforce Planning</a>
+      <a href="#document-templates" data-auth="auth" data-role="admin">Document Templates</a>
+      <a href="#marketplace" data-auth="auth" data-role="admin">Marketplace</a>
+      <span class="nav-user" id="navUserLabel" data-auth="auth"></span>
+      <button class="nav-action" id="navLogoutButton" type="button" data-auth="auth">Sign out</button>
+    </nav>
+    <div class="nav-actions" data-auth="guest">
+      <a class="nav-action" id="navLoginLink" href="#login">Sign in</a>
+      <a class="nav-action" id="navRegisterLink" href="#login">Register</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="login" class="page login-page">
+      <div class="login-hero">
+        <div>
+          <p class="eyebrow">Secure Access</p>
+          <h1>Welcome back to your HR command center.</h1>
+          <p class="lede">Sign in to manage people operations, approvals, and executive insights.</p>
+        </div>
+        <div class="login-panels">
+          <div class="auth-panel">
+            <h3>Login</h3>
+            <form id="loginForm" class="form">
+              <input name="email" type="email" placeholder="Email" required />
+              <input name="password" type="password" placeholder="Password" required />
+              <input name="country" id="loginCountry" type="hidden" />
+              <button type="submit">Sign in</button>
+            </form>
+          </div>
+          <div class="auth-panel">
+            <h3>Register</h3>
+            <form id="registerForm" class="form">
+              <input name="email" type="email" placeholder="Email" required />
+              <input name="password" type="password" placeholder="Password" required />
+              <input name="country" id="registerCountry" type="hidden" />
+              <button type="submit">Create account</button>
+            </form>
+          </div>
+          <div class="auth-panel">
+            <h3>Session</h3>
+            <div class="auth-status" id="authStatus">Not signed in</div>
+            <button id="logoutButton" class="button ghost" type="button">Sign out</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero page" id="dashboard" data-page="dashboard">
+      <div>
+        <p class="eyebrow">Workforce Intelligence</p>
+        <h1>Run HR with clarity, speed, and confidence.</h1>
+        <p class="lede">Track hiring, employee lifecycle, compliance, and payroll from one modern workspace.</p>
+      </div>
+      <div class="hero-card">
+        <h3>Today at a glance</h3>
+        <p>Open roles, onboarding progress, leave balance, and performance insights are ready to review.</p>
+        <div class="hero-actions">
+          <a class="button" href="#recruitment">View recruitment</a>
+          <a class="button ghost" href="#dashboard">See reports</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card page" id="dashboard-summary" data-page="dashboard">
+      <h2>Dashboard</h2>
+      <div class="import-actions">
+        <button class="button ghost" id="reportExportCsv" type="button">Export CSV</button>
+        <button class="button ghost" id="reportExportXlsx" type="button">Export Excel</button>
+        <button class="button ghost" id="reportExportPdf" type="button">Export PDF</button>
+      </div>
+      <div class="grid" id="summary"></div>
+    </section>
+
+    <section id="analytics" class="card page" data-page="analytics">
+      <h2>Analytics</h2>
+      <p class="section-lede">Manager and admin analytics with forecasts based on team and company trends.</p>
+      <div class="grid" id="analyticsSummary"></div>
+
+      <div class="analytics-grid">
+        <div class="chart-card">
+          <h3>Performance Overview</h3>
+          <canvas id="analyticsPerformanceChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Attendance Status</h3>
+          <canvas id="analyticsAttendanceChart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Recruiting Pipeline</h3>
+          <canvas id="analyticsHiringChart"></canvas>
+        </div>
+      </div>
+
+      <h3>Predictions</h3>
+      <div class="grid" id="analyticsPredictions"></div>
+      <ul id="analyticsRisks" class="list"></ul>
+
+      <h3>Key Metrics</h3>
+      <div class="analytics-metrics-grid">
+        <div id="turnoverMetrics"></div>
+        <div id="headcountMetrics"></div>
+        <div id="salaryMetrics"></div>
+        <div id="expenseMetrics"></div>
+        <div id="overtimeMetrics"></div>
+      </div>
+    </section>
+
+    <section id="managers" class="card page" data-page="managers" data-role="admin">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Admin workspace</p>
+          <h2>Managers</h2>
+          <p class="section-lede">Select a manager to review team progress and reach out directly.</p>
+        </div>
+        <div class="import-actions">
+          <button class="button ghost" id="managerRefreshButton" type="button">Refresh</button>
+        </div>
+      </div>
+      <div class="manager-grid">
+        <div class="manager-panel">
+          <label class="field-label" for="managerSelect">Manager</label>
+          <select id="managerSelect"></select>
+          <div id="managerProfile" class="manager-profile"></div>
+          <div id="managerTeamSummary" class="grid"></div>
+        </div>
+        <div class="manager-panel">
+          <h3>Team progress</h3>
+          <div id="managerTeamStatus" class="status"></div>
+          <ul id="managerTeamList" class="list"></ul>
+        </div>
+      </div>
+      <div class="manager-panel manager-bulk">
+        <h3>Call all managers</h3>
+        <label class="field-label" for="managerCallMessage">Meeting template</label>
+        <textarea id="managerCallMessage" rows="4">Hello team, please join the managers meeting on [date] at [time]. Location: [room/link]. Reply to confirm your availability.</textarea>
+        <div class="manager-call-actions">
+          <button class="button" id="managerCallButton" type="button">Show call list</button>
+          <button class="button ghost" id="managerCopyMessage" type="button">Copy message</button>
+        </div>
+        <div id="managerCallStatus" class="status"></div>
+        <ul id="managerCallList" class="list"></ul>
+      </div>
+    </section>
+
+    <section id="support" class="card page" data-page="support">
+      <h2>Support & IT</h2>
+      <p class="section-lede">Get help fast and keep your HR data safe.</p>
+      <div class="support-grid">
+        <div>
+          <h3>Contact Support</h3>
+          <p>Email: support@company.com</p>
+          <p>IT Hotline: +1 (555) 011-2020</p>
+          <p>Hours: Mon-Fri, 8:00-18:00</p>
+        </div>
+        <div>
+          <h3>Daily Backup</h3>
+          <p>Automated backups run every 24 hours.</p>
+          <div class="import-actions">
+            <button class="button ghost" id="backupRunButton" type="button">Run Backup Now</button>
+            <button class="button ghost" id="backupDownloadButton" type="button">Download Latest</button>
+          </div>
+          <div id="backupStatus" class="status"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="employees" class="card page" data-page="employees">
+      <h2>Employees</h2>
+      <form id="employeeForm" class="form">
+        <input name="first_name" placeholder="First name" required />
+        <input name="last_name" placeholder="Last name" required />
+        <input name="email" placeholder="Email" type="email" />
+        <select name="pay_type">
+          <option value="monthly">Monthly</option>
+          <option value="hourly">Hourly</option>
+        </select>
+        <input name="hourly_rate" placeholder="Hourly rate" type="number" step="0.01" />
+        <button type="submit">Add Employee</button>
+      </form>
+      <ul id="employeeList" class="list"></ul>
+
+      <h3>Organizational Chart</h3>
+      <div class="org-chart-controls">
+        <button class="button ghost" id="loadOrgChartButton" type="button">Load Org Chart</button>
+      </div>
+      <div id="orgChartContainer" class="org-chart-container"></div>
+
+      <div class="manager-panel team-bulk" data-role="manager">
+        <h3>Call your team</h3>
+        <label class="field-label" for="teamCallMessage">Meeting template</label>
+        <textarea id="teamCallMessage" rows="4">Hello team, please join our meeting on [date] at [time]. Location: [room/link]. Reply to confirm your availability.</textarea>
+        <div class="manager-call-actions">
+          <button class="button" id="teamCallButton" type="button">Show call list</button>
+          <button class="button ghost" id="teamCopyMessage" type="button">Copy message</button>
+        </div>
+        <div id="teamCallStatus" class="status"></div>
+        <ul id="teamCallList" class="list"></ul>
+      </div>
+
+      <h3>Career Change Request</h3>
+      <form id="careerChangeForm" class="form">
+        <input name="employee_id" placeholder="Employee ID (optional)" type="number" />
+        <input name="target_department_id" placeholder="Target Department ID" type="number" />
+        <input name="target_position_id" placeholder="Target Position ID" type="number" />
+        <input name="reason" placeholder="Reason" />
+        <button type="submit">Request Change</button>
+      </form>
+      <ul id="careerChangeList" class="list"></ul>
+    </section>
+
+    <section id="leave" class="card page" data-page="leave">
+      <h2>Leave Requests</h2>
+      <form id="leaveForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="leave_type_id" placeholder="Leave Type ID" type="number" required />
+        <input name="start_date" placeholder="Start date" type="date" required />
+        <input name="end_date" placeholder="End date" type="date" required />
+        <button type="submit">Request Leave</button>
+      </form>
+      <ul id="leaveList" class="list"></ul>
+    </section>
+
+    <section id="recruitment" class="card page" data-page="recruitment">
+      <h2>Recruitment</h2>
+      <form id="jobForm" class="form">
+        <input name="title" placeholder="Job title" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Post Job</button>
+      </form>
+      <ul id="jobList" class="list"></ul>
+
+      <h3>Candidate Applications</h3>
+      <form id="candidateForm" class="form">
+        <input name="first_name" placeholder="First name" required />
+        <input name="last_name" placeholder="Last name" required />
+        <input name="email" placeholder="Email" type="email" required />
+        <input name="job_posting_id" placeholder="Job ID (optional)" type="number" />
+        <button type="submit">Add Candidate</button>
+      </form>
+      <ul id="candidateList" class="list"></ul>
+
+      <h3>Bulk Import (Excel/CSV)</h3>
+      <div class="import-card">
+        <div class="import-actions">
+          <a class="button ghost" id="candidateTemplateLink" href="#">Download Template</a>
+          <button class="button ghost" id="candidateExportXlsx" type="button">Export Excel</button>
+          <button class="button ghost" id="candidateExportPdf" type="button">Export PDF</button>
+        </div>
+        <form id="candidateImportForm" class="form">
+          <input name="file" type="file" accept=".xlsx,.csv" required />
+          <button type="submit">Import Candidates</button>
+        </form>
+        <div id="candidateImportStatus" class="status"></div>
+        <ul id="candidateImportErrors" class="list"></ul>
+      </div>
+
+      <h3>CV Import / Parse / Export</h3>
+      <div id="resumeStatus" class="status"></div>
+      <form id="resumeUploadForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <input name="resume" type="file" accept=".pdf,.docx,.txt" required />
+        <button type="submit">Upload CV</button>
+      </form>
+      <form id="resumeParseForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <button type="submit">Parse CV</button>
+      </form>
+      <form id="resumeExportForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <input name="format" placeholder="Format (pdf/docx)" value="pdf" />
+        <button type="submit">Export CV</button>
+      </form>
+      <ul id="resumeExportList" class="list"></ul>
+
+      <h3>CV Skill Check</h3>
+      <form id="cvSkillCheckForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <button type="submit">Check Skills</button>
+      </form>
+      <div id="cvSkillCheckStatus" class="status"></div>
+      <ul id="cvSkillCheckList" class="list"></ul>
+
+      <h3>Recommendations</h3>
+      <form id="recommendationForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <input name="score" placeholder="Score" type="number" step="0.1" />
+        <input name="summary" placeholder="Summary" />
+        <input name="recommended_by" placeholder="Recommended by" />
+        <button type="submit">Add Recommendation</button>
+      </form>
+      <form id="recommendationAutoForm" class="form">
+        <input name="candidate_id" placeholder="Candidate ID" type="number" required />
+        <button type="submit">Generate from CV</button>
+      </form>
+      <div id="recommendationAutoStatus" class="status"></div>
+      <ul id="recommendationList" class="list"></ul>
+    </section>
+
+    <section id="payroll" class="card page" data-page="payroll">
+      <h2>Payroll Management</h2>
+      
+      <div class="payroll-calculator">
+        <h3>Country-Specific Payroll Calculator</h3>
+        <p class="section-lede">Calculate net salary with automatic tax and social contribution calculations based on country regulations.</p>
+        <form id="payrollCalculatorForm" class="form">
+          <input name="gross_salary" placeholder="Gross Salary" type="number" step="0.01" required />
+          <select name="country" required>
+            <option value="">Select Country</option>
+            <option value="Hungary">Hungary</option>
+            <option value="USA">USA</option>
+            <option value="UK">United Kingdom</option>
+            <option value="Germany">Germany</option>
+            <option value="Other">Other (Generic)</option>
+          </select>
+          <button type="submit">Calculate</button>
+        </form>
+        <div id="payrollCalculatorResult" class="calculator-result"></div>
+      </div>
+
+      <h3>Payroll Runs</h3>
+      <div class="payroll-guidance">
+        <div class="payroll-guidance-header">
+          <h4>Payroll Instructions</h4>
+          <p class="section-lede">Country-specific compliance guidance tailored to your selection.</p>
+        </div>
+        <div id="payrollInstructions" class="payroll-instructions"></div>
+      </div>
+      <form id="payrollForm" class="form">
+        <input name="period_start" placeholder="Period start" type="date" required />
+        <input name="period_end" placeholder="Period end" type="date" required />
+        <button type="submit">Create Run</button>
+      </form>
+      <ul id="payrollList" class="list"></ul>
+
+      <h3>Salary Structures</h3>
+      <form id="salaryStructureForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="basic_salary" placeholder="Basic salary" type="number" step="0.01" />
+        <input name="allowances" placeholder="Allowances" type="number" step="0.01" />
+        <input name="deductions" placeholder="Deductions" type="number" step="0.01" />
+        <button type="submit">Add Structure</button>
+      </form>
+      <ul id="salaryStructureList" class="list"></ul>
+
+      <h3>Deductions (Formulas)</h3>
+      <form id="deductionForm" class="form">
+        <input name="employee_id" placeholder="Employee ID (optional)" type="number" />
+        <input name="name" placeholder="Deduction name" required />
+        <input name="formula" placeholder="Formula (e.g. basic_salary * 0.05)" required />
+        <input name="notes" placeholder="Notes" />
+        <button type="submit">Save Deduction</button>
+      </form>
+      <div id="deductionStatus" class="status"></div>
+      <ul id="deductionList" class="list"></ul>
+
+      <h3>Payslips</h3>
+      <form id="payslipForm" class="form">
+        <input name="payroll_item_id" placeholder="Payroll Item ID" type="number" required />
+        <input name="file_url" placeholder="File URL" />
+        <button type="submit">Add Payslip</button>
+      </form>
+      <ul id="payslipList" class="list"></ul>
+    </section>
+
+    <section id="attendance" class="card page" data-page="attendance">
+      <h2>Attendance</h2>
+
+      <div class="clock-in-panel">
+        <h3>Quick Clock In/Out</h3>
+        <p class="section-lede">Record your attendance with optional GPS location tracking.</p>
+        <div class="clock-actions">
+          <button class="button" id="clockInButton" type="button">Clock In</button>
+          <button class="button ghost" id="clockOutButton" type="button">Clock Out</button>
+          <label class="checkbox-item">
+            <input type="checkbox" id="useGpsCheckbox" checked /> Use GPS Location
+          </label>
+        </div>
+        <div id="clockStatus" class="status"></div>
+      </div>
+
+      <h3>My Recent Attendance</h3>
+      <div id="myAttendanceList" class="attendance-records"></div>
+
+      <h3>Manage Attendance Records</h3>
+      <form id="attendanceForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="date" type="date" required />
+        <input name="clock_in" placeholder="Clock in (HH:MM)" />
+        <input name="clock_out" placeholder="Clock out (HH:MM)" />
+        <button type="submit">Add Record</button>
+      </form>
+      <ul id="attendanceList" class="list"></ul>
+
+      <h3>Shifts</h3>
+      <form id="shiftForm" class="form">
+        <input name="name" placeholder="Shift name" required />
+        <input name="start_time" placeholder="Start (HH:MM)" required />
+        <input name="end_time" placeholder="End (HH:MM)" required />
+        <button type="submit">Add Shift</button>
+      </form>
+      <ul id="shiftList" class="list"></ul>
+
+      <h3>Rules</h3>
+      <form id="attendanceRuleForm" class="form">
+        <input name="late_threshold_minutes" placeholder="Late mins" type="number" />
+        <input name="early_threshold_minutes" placeholder="Early mins" type="number" />
+        <input name="overtime_rate" placeholder="Overtime rate" type="number" step="0.1" />
+        <button type="submit">Add Rule</button>
+      </form>
+      <ul id="attendanceRuleList" class="list"></ul>
+
+      <h3>Holidays</h3>
+      <form id="holidayForm" class="form">
+        <input name="name" placeholder="Holiday name" required />
+        <input name="date" type="date" required />
+        <input name="type" placeholder="Type (company)" />
+        <button type="submit">Add Holiday</button>
+      </form>
+      <ul id="holidayList" class="list"></ul>
+    </section>
+
+    <section id="onboarding" class="card page" data-page="onboarding">
+      <h2>Onboarding</h2>
+      <form id="onboardingForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="title" placeholder="Task title" required />
+        <input name="due_date" type="date" />
+        <button type="submit">Add Task</button>
+      </form>
+      <ul id="onboardingList" class="list"></ul>
+    </section>
+
+    <section id="offboarding" class="card page" data-page="offboarding">
+      <h2>Offboarding</h2>
+      <form id="offboardingForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="title" placeholder="Task title" required />
+        <input name="due_date" type="date" />
+        <button type="submit">Add Task</button>
+      </form>
+      <ul id="offboardingList" class="list"></ul>
+
+      <h3>Asset Return</h3>
+      <form id="assetForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="asset_name" placeholder="Asset name" required />
+        <input name="notes" placeholder="Notes" />
+        <button type="submit">Add Asset</button>
+      </form>
+      <ul id="assetList" class="list"></ul>
+
+      <h3>Exit Interviews</h3>
+      <form id="exitInterviewForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="interview_date" type="date" />
+        <input name="summary" placeholder="Summary" />
+        <button type="submit">Add Interview</button>
+      </form>
+      <ul id="exitInterviewList" class="list"></ul>
+
+      <h3>Final Settlements</h3>
+      <form id="finalSettlementForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="amount" placeholder="Amount" type="number" step="0.01" />
+        <button type="submit">Add Settlement</button>
+      </form>
+      <ul id="finalSettlementList" class="list"></ul>
+    </section>
+
+    <section id="performance" class="card page" data-page="performance">
+      <h2>Performance</h2>
+      <form id="reviewForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="period" placeholder="Period" required />
+        <input name="rating" placeholder="Rating (1-10)" type="number" min="1" max="10" />
+        <input name="goal_progress" placeholder="Goal progress (0-100)" type="number" min="0" max="100" />
+        <input name="manager_feedback" placeholder="Manager feedback" />
+        <input name="self_feedback" placeholder="Self feedback" />
+        <button type="submit">Add Review</button>
+      </form>
+      <ul id="reviewList" class="list"></ul>
+
+      <h3>Goals</h3>
+      <form id="goalForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="title" placeholder="Goal title" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Goal</button>
+      </form>
+      <ul id="goalList" class="list"></ul>
+
+      <h3>Promotions</h3>
+      <form id="promotionForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="recommended_title" placeholder="Recommended title" />
+        <input name="justification" placeholder="Justification" />
+        <button type="submit">Add Recommendation</button>
+      </form>
+      <ul id="promotionList" class="list"></ul>
+    </section>
+
+    <section id="training" class="card page" data-page="training">
+      <h2>Training & Development</h2>
+      <form id="trainingProgramForm" class="form">
+        <input name="name" placeholder="Program name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Program</button>
+      </form>
+      <ul id="trainingProgramList" class="list"></ul>
+
+      <h3>Enrollments</h3>
+      <form id="trainingEnrollmentForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="training_program_id" placeholder="Program ID" type="number" required />
+        <button type="submit">Enroll</button>
+      </form>
+      <ul id="trainingEnrollmentList" class="list"></ul>
+
+      <h3>Training Feedback</h3>
+      <form id="trainingFeedbackForm" class="form">
+        <input name="training_program_id" placeholder="Program ID" type="number" required />
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="rating" placeholder="Rating" type="number" />
+        <input name="comments" placeholder="Comments" />
+        <button type="submit">Add Feedback</button>
+      </form>
+      <ul id="trainingFeedbackList" class="list"></ul>
+
+      <h3>Learning History</h3>
+      <form id="learningHistoryForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="training_program_id" placeholder="Program ID" type="number" required />
+        <input name="status" placeholder="Status" />
+        <button type="submit">Add History</button>
+      </form>
+      <ul id="learningHistoryList" class="list"></ul>
+
+      <h3>Skills</h3>
+      <form id="skillForm" class="form">
+        <input name="name" placeholder="Skill name" required />
+        <button type="submit">Add Skill</button>
+      </form>
+      <ul id="skillList" class="list"></ul>
+
+      <h3>Employee Skills</h3>
+      <form id="employeeSkillForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="skill_id" placeholder="Skill ID" type="number" required />
+        <input name="level" placeholder="Level" />
+        <input name="rating" placeholder="Rating (1-10)" type="number" min="1" max="10" />
+        <input name="assessed_at" placeholder="Assessed date" type="date" />
+        <input name="assessed_by" placeholder="Assessed by" />
+        <button type="submit">Add</button>
+      </form>
+      <ul id="employeeSkillList" class="list"></ul>
+
+      <h3>Certifications</h3>
+      <form id="certificationForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="name" placeholder="Certification" required />
+        <input name="issuer" placeholder="Issuer" />
+        <button type="submit">Add Certification</button>
+      </form>
+      <ul id="certificationList" class="list"></ul>
+    </section>
+
+    <section id="benefits" class="card page" data-page="benefits">
+      <h2>Benefits & Compensation</h2>
+      <form id="benefitForm" class="form">
+        <input name="name" placeholder="Benefit name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Benefit</button>
+      </form>
+      <ul id="benefitList" class="list"></ul>
+
+      <h3>Bonus Approvals</h3>
+      <form id="bonusApprovalForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="amount" placeholder="Amount" type="number" step="0.01" />
+        <input name="reason" placeholder="Reason" />
+        <button type="submit">Add Bonus</button>
+      </form>
+      <ul id="bonusApprovalList" class="list"></ul>
+
+      <h3>Salary Revisions</h3>
+      <form id="salaryRevisionForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="previous_salary" placeholder="Prev salary" type="number" step="0.01" />
+        <input name="new_salary" placeholder="New salary" type="number" step="0.01" />
+        <button type="submit">Add Revision</button>
+      </form>
+      <ul id="salaryRevisionList" class="list"></ul>
+    </section>
+
+    <section id="expenses" class="card page" data-page="expenses">
+      <h2>Expense Management</h2>
+      <p class="section-lede">Submit, track, and approve employee expense claims and reimbursements.</p>
+      
+      <h3>Submit New Expense</h3>
+      <form id="expenseForm" class="form">
+        <select name="category" required>
+          <option value="">Select Category</option>
+          <option value="Travel">Travel</option>
+          <option value="Meals">Meals</option>
+          <option value="Accommodation">Accommodation</option>
+          <option value="Transportation">Transportation</option>
+          <option value="Office Supplies">Office Supplies</option>
+          <option value="Equipment">Equipment</option>
+          <option value="Training">Training</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Communication">Communication</option>
+          <option value="Other">Other</option>
+        </select>
+        <input name="amount" placeholder="Amount" type="number" step="0.01" required />
+        <select name="currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="GBP">GBP</option>
+          <option value="HUF">HUF</option>
+        </select>
+        <input name="description" placeholder="Description" />
+        <button type="submit">Submit Expense</button>
+      </form>
+
+      <h3>My Expenses</h3>
+      <div id="expenseStatus" class="status"></div>
+      <ul id="expenseList" class="list"></ul>
+    </section>
+
+    <section id="compliance" class="card page" data-page="compliance">
+      <h2>Compliance & Policies</h2>
+      <form id="policyForm" class="form">
+        <input name="title" placeholder="Policy title" required />
+        <input name="content" placeholder="Content" />
+        <button type="submit">Add Policy</button>
+      </form>
+      <ul id="policyList" class="list"></ul>
+
+      <h3>Acknowledgments</h3>
+      <form id="acknowledgmentForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="policy_id" placeholder="Policy ID" type="number" required />
+        <button type="submit">Acknowledge</button>
+      </form>
+      <ul id="acknowledgmentList" class="list"></ul>
+
+      <h3>Audit Logs</h3>
+      <form id="auditLogForm" class="form">
+        <input name="actor" placeholder="Actor" required />
+        <input name="action" placeholder="Action" required />
+        <input name="entity" placeholder="Entity" required />
+        <input name="entity_id" placeholder="Entity ID" type="number" />
+        <button type="submit">Add Log</button>
+      </form>
+      <ul id="auditLogList" class="list"></ul>
+    </section>
+
+    <section id="intelligence" class="card page" data-page="intelligence">
+      <h2>Shark Tank Intelligence</h2>
+      <p class="section-lede">Manager-focused insights based on company profiles, founder structure, deal terms, and performance signals.</p>
+      <div class="grid" id="intelligenceSummary"></div>
+
+      <h3>Bulk Import (CSV/Excel)</h3>
+      <div class="import-card">
+        <div class="import-actions">
+          <a class="button ghost" id="templateCompanies" href="#">Companies template</a>
+          <a class="button ghost" id="templateFounders" href="#">Founders template</a>
+          <a class="button ghost" id="templateDeals" href="#">Deals template</a>
+          <a class="button ghost" id="templatePerformance" href="#">Performance template</a>
+          <a class="button ghost" id="templateProcess" href="#">Process template</a>
+          <a class="button ghost" id="templateKpis" href="#">KPI template</a>
+          <a class="button ghost" id="importErrorsLink" href="#">Import errors</a>
+          <button class="button ghost" id="intelligenceExportXlsx" type="button">Export Excel</button>
+          <button class="button ghost" id="intelligenceExportPdf" type="button">Export PDF</button>
+        </div>
+        <form id="intelligenceImportForm" class="form">
+          <input name="companies" type="file" accept=".csv,.xlsx" />
+          <input name="founders" type="file" accept=".csv,.xlsx" />
+          <input name="deals" type="file" accept=".csv,.xlsx" />
+          <input name="performance" type="file" accept=".csv,.xlsx" />
+          <input name="process_analysis" type="file" accept=".csv,.xlsx" />
+          <input name="kpi_scores" type="file" accept=".csv,.xlsx" />
+          <button type="submit">Upload CSVs</button>
+        </form>
+        <div id="intelligenceImportStatus" class="status"></div>
+        <ul id="intelligenceImportErrors" class="list"></ul>
+      </div>
+
+      <div class="dashboard-grid">
+        <div class="dashboard-card">
+          <h3>CEO / General Manager</h3>
+          <ul id="ceoDashboard" class="list"></ul>
+        </div>
+        <div class="dashboard-card">
+          <h3>Operations Manager</h3>
+          <ul id="opsDashboard" class="list"></ul>
+        </div>
+        <div class="dashboard-card">
+          <h3>Finance Manager</h3>
+          <ul id="financeDashboard" class="list"></ul>
+        </div>
+        <div class="dashboard-card">
+          <h3>HR / People Manager</h3>
+          <ul id="hrDashboard" class="list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="security" class="card page" data-page="security">
+      <h2>Security & Roles</h2>
+      <form id="roleForm" class="form">
+        <input name="name" placeholder="Role name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Role</button>
+      </form>
+      <ul id="roleList" class="list"></ul>
+
+      <h3>Permissions</h3>
+      <form id="permissionForm" class="form">
+        <input name="name" placeholder="Permission name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Permission</button>
+      </form>
+      <ul id="permissionList" class="list"></ul>
+
+      <h3>Role Permissions</h3>
+      <form id="rolePermissionForm" class="form">
+        <input name="role_id" placeholder="Role ID" type="number" required />
+        <div id="permissionCheckboxes" class="checkbox-grid"></div>
+        <button type="submit">Link Selected</button>
+      </form>
+      <ul id="rolePermissionList" class="list"></ul>
+    </section>
+
+    <section id="compliance-infra" class="card page" data-page="compliance-infra" data-role="admin">
+      <h2>Compliance Infrastructure</h2>
+      <form id="complianceRuleForm" class="form">
+        <input name="country" placeholder="Country" required />
+        <input name="rule_type" placeholder="Rule type" required />
+        <input name="version" placeholder="Version" required />
+        <input name="effective_from" placeholder="Effective from" type="date" />
+        <input name="effective_to" placeholder="Effective to" type="date" />
+        <button type="submit">Add Rule Version</button>
+      </form>
+      <ul id="complianceRuleList" class="list"></ul>
+
+      <h3>Regulatory Updates</h3>
+      <form id="complianceUpdateForm" class="form">
+        <input name="country" placeholder="Country" required />
+        <input name="title" placeholder="Title" required />
+        <input name="effective_date" placeholder="Effective date" type="date" />
+        <input name="source_url" placeholder="Source URL" />
+        <button type="submit">Add Update</button>
+      </form>
+      <ul id="complianceUpdateList" class="list"></ul>
+
+      <h3>Legal Disclaimers</h3>
+      <form id="complianceDisclaimerForm" class="form">
+        <input name="country" placeholder="Country" required />
+        <input name="version" placeholder="Version" required />
+        <input name="effective_from" placeholder="Effective from" type="date" />
+        <input name="effective_to" placeholder="Effective to" type="date" />
+        <input name="text" placeholder="Disclaimer text" required />
+        <button type="submit">Add Disclaimer</button>
+      </form>
+      <ul id="complianceDisclaimerList" class="list"></ul>
+    </section>
+
+    <section id="localization" class="card page" data-page="localization" data-role="admin">
+      <h2>Localization Settings</h2>
+      <form id="localizationForm" class="form">
+        <input name="country" placeholder="Country" required />
+        <input name="language_code" placeholder="Language code" required />
+        <input name="timezone" placeholder="Timezone" required />
+        <input name="date_format" placeholder="Date format" />
+        <input name="number_format" placeholder="Number format" />
+        <input name="currency_code" placeholder="Currency code" />
+        <input name="currency_rounding" placeholder="Rounding" />
+        <input name="holiday_provider" placeholder="Holiday provider" />
+        <button type="submit">Save Settings</button>
+      </form>
+      <ul id="localizationList" class="list"></ul>
+    </section>
+
+    <section id="data-governance" class="card page" data-page="data-governance" data-role="admin">
+      <h2>Data Governance</h2>
+      <form id="retentionPolicyForm" class="form">
+        <input name="country" placeholder="Country" required />
+        <input name="data_domain" placeholder="Data domain" required />
+        <input name="retention_days" placeholder="Retention days" type="number" />
+        <input name="purge_action" placeholder="Purge action" />
+        <button type="submit">Add Retention Policy</button>
+      </form>
+      <ul id="retentionPolicyList" class="list"></ul>
+
+      <h3>Purge Rules</h3>
+      <form id="purgeRuleForm" class="form">
+        <input name="policy_id" placeholder="Policy ID" type="number" required />
+        <input name="schedule" placeholder="Schedule" />
+        <button type="submit">Add Purge Rule</button>
+      </form>
+      <ul id="purgeRuleList" class="list"></ul>
+
+      <h3>Anonymization Jobs</h3>
+      <form id="anonymizationJobForm" class="form">
+        <input name="target_type" placeholder="Target type" required />
+        <input name="target_id" placeholder="Target ID" type="number" />
+        <input name="status" placeholder="Status" />
+        <button type="submit">Add Job</button>
+      </form>
+      <ul id="anonymizationJobList" class="list"></ul>
+
+      <h3>Classification Tags</h3>
+      <form id="classificationTagForm" class="form">
+        <input name="entity_type" placeholder="Entity type" required />
+        <input name="entity_id" placeholder="Entity ID" type="number" />
+        <input name="classification" placeholder="Classification" required />
+        <input name="pii_fields" placeholder="PII fields" />
+        <button type="submit">Add Tag</button>
+      </form>
+      <ul id="classificationTagList" class="list"></ul>
+
+      <h3>Access Logs</h3>
+      <form id="accessLogForm" class="form">
+        <input name="actor" placeholder="Actor" required />
+        <input name="action" placeholder="Action" required />
+        <input name="entity_type" placeholder="Entity type" required />
+        <input name="entity_id" placeholder="Entity ID" type="number" />
+        <button type="submit">Add Access Log</button>
+      </form>
+      <ul id="accessLogList" class="list"></ul>
+    </section>
+
+    <section id="scalability" class="card page" data-page="scalability" data-role="admin">
+      <h2>Scalability & Performance</h2>
+      <form id="scalabilityConfigForm" class="form">
+        <input name="queue_backend" placeholder="Queue backend" />
+        <input name="event_bus" placeholder="Event bus" />
+        <input name="cache_backend" placeholder="Cache backend" />
+        <input name="horizontal_scaling_strategy" placeholder="Scaling strategy" />
+        <input name="rate_limit_per_tenant" placeholder="Rate limit per tenant" type="number" />
+        <button type="submit">Add Config</button>
+      </form>
+      <ul id="scalabilityConfigList" class="list"></ul>
+
+      <h3>Rate Limit Policies</h3>
+      <form id="rateLimitPolicyForm" class="form">
+        <input name="name" placeholder="Policy name" required />
+        <input name="requests_per_minute" placeholder="Requests/min" type="number" />
+        <input name="burst_limit" placeholder="Burst limit" type="number" />
+        <button type="submit">Add Policy</button>
+      </form>
+      <ul id="rateLimitPolicyList" class="list"></ul>
+    </section>
+
+    <section id="security-hardening" class="card page" data-page="security-hardening" data-role="admin">
+      <h2>Security Hardening</h2>
+      <form id="ssoProviderForm" class="form">
+        <input name="name" placeholder="Provider name" required />
+        <input name="provider_type" placeholder="Provider type" required />
+        <input name="issuer_url" placeholder="Issuer URL" />
+        <input name="metadata_url" placeholder="Metadata URL" />
+        <button type="submit">Add SSO Provider</button>
+      </form>
+      <ul id="ssoProviderList" class="list"></ul>
+
+      <h3>SCIM Provisioning</h3>
+      <form id="scimForm" class="form">
+        <input name="provider_name" placeholder="Provider name" required />
+        <input name="base_url" placeholder="Base URL" />
+        <input name="token" placeholder="Token" />
+        <button type="submit">Add SCIM Config</button>
+      </form>
+      <ul id="scimList" class="list"></ul>
+
+      <h3>MFA Policies</h3>
+      <form id="mfaPolicyForm" class="form">
+        <input name="mode" placeholder="Mode (optional/required)" />
+        <input name="allowed_methods" placeholder="Allowed methods" />
+        <input name="required_for_roles" placeholder="Roles" />
+        <button type="submit">Add MFA Policy</button>
+      </form>
+      <ul id="mfaPolicyList" class="list"></ul>
+
+      <h3>IP Allowlist</h3>
+      <form id="ipAllowlistForm" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="cidr" placeholder="CIDR" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add IP</button>
+      </form>
+      <ul id="ipAllowlistList" class="list"></ul>
+
+      <h3>Device Trust</h3>
+      <form id="deviceTrustForm" class="form">
+        <input name="name" placeholder="Policy name" required />
+        <input name="min_os_version" placeholder="Min OS version" />
+        <button type="submit">Add Device Policy</button>
+      </form>
+      <ul id="deviceTrustList" class="list"></ul>
+
+      <h3>Encryption Keys</h3>
+      <form id="encryptionKeyForm" class="form">
+        <input name="key_alias" placeholder="Key alias" required />
+        <input name="algorithm" placeholder="Algorithm" />
+        <button type="submit">Add Key</button>
+      </form>
+      <ul id="encryptionKeyList" class="list"></ul>
+    </section>
+
+    <section id="org-modeling" class="card page" data-page="org-modeling" data-role="admin">
+      <h2>Organizational Modeling</h2>
+      <form id="costCenterForm" class="form">
+        <input name="code" placeholder="Code" required />
+        <input name="name" placeholder="Name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Cost Center</button>
+      </form>
+      <ul id="costCenterList" class="list"></ul>
+
+      <h3>Business Units</h3>
+      <form id="businessUnitForm" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="region" placeholder="Region" />
+        <button type="submit">Add Business Unit</button>
+      </form>
+      <ul id="businessUnitList" class="list"></ul>
+
+      <h3>Legal Entities</h3>
+      <form id="legalEntityForm" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="country" placeholder="Country" required />
+        <input name="registration_number" placeholder="Registration number" />
+        <button type="submit">Add Legal Entity</button>
+      </form>
+      <ul id="legalEntityList" class="list"></ul>
+
+      <h3>Matrix Links</h3>
+      <form id="orgMatrixForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="manager_id" placeholder="Manager ID" type="number" required />
+        <input name="relationship_type" placeholder="Relationship type" />
+        <button type="submit">Add Matrix Link</button>
+      </form>
+      <ul id="orgMatrixList" class="list"></ul>
+
+      <h3>Shared Services</h3>
+      <form id="sharedServiceForm" class="form">
+        <input name="name" placeholder="Service name" required />
+        <input name="service_owner" placeholder="Owner" />
+        <button type="submit">Add Shared Service</button>
+      </form>
+      <ul id="sharedServiceList" class="list"></ul>
+    </section>
+
+    <section id="compensation" class="card page" data-page="compensation" data-role="admin">
+      <h2>Compensation & Equity</h2>
+      <form id="equityPlanForm" class="form">
+        <input name="name" placeholder="Plan name" required />
+        <input name="total_shares" placeholder="Total shares" type="number" step="0.01" />
+        <input name="currency" placeholder="Currency" />
+        <button type="submit">Add Equity Plan</button>
+      </form>
+      <ul id="equityPlanList" class="list"></ul>
+
+      <h3>Vesting Schedules</h3>
+      <form id="vestingScheduleForm" class="form">
+        <input name="name" placeholder="Name" required />
+        <input name="cliff_months" placeholder="Cliff months" type="number" />
+        <input name="vest_months" placeholder="Vesting months" type="number" />
+        <button type="submit">Add Schedule</button>
+      </form>
+      <ul id="vestingScheduleList" class="list"></ul>
+
+      <h3>Equity Grants</h3>
+      <form id="equityGrantForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="plan_id" placeholder="Plan ID" type="number" required />
+        <input name="shares_granted" placeholder="Shares" type="number" step="0.01" />
+        <button type="submit">Add Grant</button>
+      </form>
+      <ul id="equityGrantList" class="list"></ul>
+
+      <h3>Stock Options</h3>
+      <form id="stockOptionForm" class="form">
+        <input name="employee_id" placeholder="Employee ID" type="number" required />
+        <input name="grant_price" placeholder="Grant price" type="number" step="0.01" />
+        <input name="shares" placeholder="Shares" type="number" step="0.01" />
+        <button type="submit">Add Option</button>
+      </form>
+      <ul id="stockOptionList" class="list"></ul>
+
+      <h3>Cap Table</h3>
+      <form id="capTableForm" class="form">
+        <input name="entity_name" placeholder="Entity name" required />
+        <input name="ownership_percent" placeholder="Ownership %" type="number" step="0.01" />
+        <input name="shares" placeholder="Shares" type="number" step="0.01" />
+        <button type="submit">Add Entry</button>
+      </form>
+      <ul id="capTableList" class="list"></ul>
+
+      <h3>LTIP Plans</h3>
+      <form id="ltipPlanForm" class="form">
+        <input name="name" placeholder="Plan name" required />
+        <input name="metrics" placeholder="Metrics" />
+        <button type="submit">Add LTIP</button>
+      </form>
+      <ul id="ltipPlanList" class="list"></ul>
+    </section>
+
+    <section id="workforce-planning" class="card page" data-page="workforce-planning" data-role="admin">
+      <h2>Workforce Planning</h2>
+      <form id="headcountForecastForm" class="form">
+        <input name="department" placeholder="Department" required />
+        <input name="period" placeholder="Period" required />
+        <input name="budgeted_headcount" placeholder="Budgeted" type="number" />
+        <input name="actual_headcount" placeholder="Actual" type="number" />
+        <button type="submit">Add Forecast</button>
+      </form>
+      <ul id="headcountForecastList" class="list"></ul>
+
+      <h3>Scenarios</h3>
+      <form id="workforceScenarioForm" class="form">
+        <input name="name" placeholder="Scenario name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Scenario</button>
+      </form>
+      <ul id="workforceScenarioList" class="list"></ul>
+
+      <h3>Cost Simulations</h3>
+      <form id="workforceCostForm" class="form">
+        <input name="scenario_id" placeholder="Scenario ID" type="number" required />
+        <input name="department" placeholder="Department" required />
+        <input name="total_cost" placeholder="Total cost" type="number" step="0.01" />
+        <button type="submit">Add Simulation</button>
+      </form>
+      <ul id="workforceCostList" class="list"></ul>
+
+      <h3>Department Budgets</h3>
+      <form id="departmentBudgetForm" class="form">
+        <input name="department" placeholder="Department" required />
+        <input name="period" placeholder="Period" required />
+        <input name="budget_amount" placeholder="Budget" type="number" step="0.01" />
+        <input name="actual_amount" placeholder="Actual" type="number" step="0.01" />
+        <button type="submit">Add Budget</button>
+      </form>
+      <ul id="departmentBudgetList" class="list"></ul>
+    </section>
+
+    <section id="document-templates" class="card page" data-page="document-templates" data-role="admin">
+      <h2>Document Templates</h2>
+      <form id="documentTemplateForm" class="form">
+        <input name="name" placeholder="Template name" required />
+        <input name="doc_type" placeholder="Doc type" required />
+        <input name="country" placeholder="Country" />
+        <input name="version" placeholder="Version" />
+        <button type="submit">Add Template</button>
+      </form>
+      <ul id="documentTemplateList" class="list"></ul>
+
+      <h3>Template Variables</h3>
+      <form id="templateVariableForm" class="form">
+        <input name="template_id" placeholder="Template ID" type="number" required />
+        <input name="name" placeholder="Variable name" required />
+        <input name="description" placeholder="Description" />
+        <button type="submit">Add Variable</button>
+      </form>
+      <ul id="templateVariableList" class="list"></ul>
+
+      <h3>Generation Requests</h3>
+      <form id="documentGenerationForm" class="form">
+        <input name="template_id" placeholder="Template ID" type="number" required />
+        <input name="payload" placeholder="Payload (JSON)" />
+        <button type="submit">Request Generation</button>
+      </form>
+      <ul id="documentGenerationList" class="list"></ul>
+    </section>
+
+    <section id="marketplace" class="card page" data-page="marketplace" data-role="admin">
+      <h2>Marketplace & Ecosystem</h2>
+      <form id="marketplacePluginForm" class="form">
+        <input name="name" placeholder="Plugin name" required />
+        <input name="category" placeholder="Category" />
+        <input name="version" placeholder="Version" />
+        <button type="submit">Add Plugin</button>
+      </form>
+      <ul id="marketplacePluginList" class="list"></ul>
+
+      <h3>Developer Apps</h3>
+      <form id="developerAppForm" class="form">
+        <input name="name" placeholder="App name" required />
+        <input name="owner_email" placeholder="Owner email" />
+        <button type="submit">Add App</button>
+      </form>
+      <ul id="developerAppList" class="list"></ul>
+
+      <h3>Webhooks</h3>
+      <form id="webhookForm" class="form">
+        <input name="event_type" placeholder="Event type" required />
+        <input name="target_url" placeholder="Target URL" required />
+        <input name="secret" placeholder="Secret" />
+        <button type="submit">Add Webhook</button>
+      </form>
+      <ul id="webhookList" class="list"></ul>
+
+      <h3>API Rate Policies</h3>
+      <form id="apiRatePolicyForm" class="form">
+        <input name="name" placeholder="Policy name" required />
+        <input name="requests_per_minute" placeholder="Requests/min" type="number" />
+        <input name="burst_limit" placeholder="Burst" type="number" />
+        <button type="submit">Add Rate Policy</button>
+      </form>
+      <ul id="apiRatePolicyList" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js?v=20260212"></script>
+</body>
+</html>
